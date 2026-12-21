@@ -1,0 +1,7 @@
+CompileFlags:
+  Add:
+    - -D__TE_MAJOR=1
+    - -D__TE_MINOR=0
+    - -D__TE_PATCH=0
+    - -D__TE_BUILD=0
+    - '-D__TE_NAME="Tecma Engine"'

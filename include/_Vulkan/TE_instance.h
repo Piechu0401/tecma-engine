@@ -8,12 +8,27 @@ namespace TE {
         explicit TE_Instance() noexcept;
         ~TE_Instance() noexcept;
 
+        friend void TE_CreateInstance(
+            TE_Instance& AppInst
+        );
+
+        friend void TE_DestroyInstance(
+            TE_Instance& AppInst
+        );
+
         private:
 
         VkInstance AppInst;
-        VkApplicationInfo AppInfo;
 
     };  
+
+    void TE_CreateInstance(
+        TE_Instance& AppInst
+    );
+
+    void TE_DestroyInstance(
+        TE_Instance& AppInst
+    );
 
 };
 
