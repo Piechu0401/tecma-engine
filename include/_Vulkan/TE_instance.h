@@ -9,7 +9,8 @@ namespace TE {
         ~TE_Instance() noexcept;
 
         friend void TE_CreateInstance(
-            TE_Instance& AppInst
+            TE_Instance& AppInst,
+            CreateInfo::TE_InstanceCreateInfo& AppInstInfo
         );
 
         friend void TE_DestroyInstance(
@@ -18,12 +19,13 @@ namespace TE {
 
         private:
 
-        VkInstance AppInst;
+        VkInstance                              AppInst{TE_null};
 
     };  
 
     void TE_CreateInstance(
-        TE_Instance& AppInst
+        TE_Instance& AppInst,
+        CreateInfo::TE_InstanceCreateInfo& AppInstInfo
     );
 
     void TE_DestroyInstance(

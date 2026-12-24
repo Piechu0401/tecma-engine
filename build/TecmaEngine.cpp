@@ -4,10 +4,32 @@ int main(
     const int __argc,
     const char* __argv[]
 ) {
+    TE::CreateInfo::TE_InstanceCreateInfo TecmaEngineAppInstCI{
+        TE::TE_EngineName,
+        TE::TE_EngineVersion,
+        &TE::TecmaEngineVkApplicationInfo,
+        #ifdef __TE_DEBUG
+            &TE::TecmaEngineVkDebugUtilsMessengerInfoEXT,
+        #else
+            TE_null,
+        #endif
+        {},
+        {}
+    };
+
+    TE::CreateInfo::TE_EngineApplicationCreateInfo TecmaEngineAppCI{
+        &TecmaEngineAppInstCI
+    };
+
     TE::TE_EngineApplication TecmaEngine;
 
-    TE::TE_CreateEngineApplication( TecmaEngine );
-
-    TE::TE_DestroyEngineApplication( TecmaEngine );
+    TE::TE_CreateEngineApplication( 
+        TecmaEngine,
+        TecmaEngineAppCI
+    );
+    
+    TE::TE_DestroyEngineApplication( 
+        TecmaEngine 
+    );
 
 }

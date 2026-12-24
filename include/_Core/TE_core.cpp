@@ -1,18 +1,18 @@
 #include "TE_core.h"
+#include <iostream>
 
 namespace TE {
-    const VkInstanceCreateInfo TE_DefaultVkInstanceCreateInfo() {
-        return VkInstanceCreateInfo{
-            VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,
-            TE_null,
-            0,
-            TE_null,
-            0,
-            TE_null,
-            0,
-            TE_null,
-        };
+    VKAPI_PTR TE_b32 DebugUtilsMessengerFunction(
+        VkDebugUtilsMessageSeverityFlagBitsEXT      MessageSeverity,
+        VkDebugUtilsMessageTypeFlagsEXT             MessageTypes,
+        const VkDebugUtilsMessengerCallbackDataEXT* CallbackData,
+        void*                                       UserData
+    ) {
+        // TecmaEngineMessenger will handle this shit in the future...
+        // std::cout << CallbackData->pMessage << '\n';
 
-    }
+        return TE_true;
+
+    };
 
 };

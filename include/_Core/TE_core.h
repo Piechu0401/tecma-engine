@@ -26,6 +26,8 @@
     #error TE_INIT_ERROR_BUILD
 #endif
 
+#include <vector>
+#include <string>
 #include <cstddef>
 
 #ifndef TE_VULKAN_INC
@@ -50,7 +52,10 @@ namespace TE {
     typedef unsigned int    TE_i32;
     typedef unsigned long   TE_i64;
     typedef unsigned int    TE_b32;
+
+    static TE_Messenger TecmaEngineMessenger;
     
+    constexpr const TE_u32 TE_VkUsingAPIVersion{VK_API_VERSION_1_4};
     constexpr const std::nullptr_t TE_null{nullptr};
     constexpr const int TE_true{1};
     constexpr const int TE_false{0};
@@ -67,12 +72,50 @@ namespace TE {
         TE_EngineName,
         TE_EngineVersion,
         TE_EngineName,
-        TE_EngineVersion
+        TE_EngineVersion,
+        TE_VkUsingAPIVersion
     };
+    #ifdef __TE_DEBUG
+        VKAPI_PTR TE_b32 DebugUtilsMessengerFunction(
+            VkDebugUtilsMessageSeverityFlagBitsEXT      MessageSeverity,
+            VkDebugUtilsMessageTypeFlagsEXT             MessageTypes,
+            const VkDebugUtilsMessengerCallbackDataEXT* CallbackData,
+            void*                                       UserData
+        );
+    
+        constexpr const VkDebugUtilsMessengerCreateInfoEXT TecmaEngineVkDebugUtilsMessengerInfoEXT{
+            VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT,
+            TE_null,
+            0,
+            VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT |
+            VK_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT    |
+            VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT |
+            VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT,
+            VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT |
+            VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT  |
+            VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT,
+            DebugUtilsMessengerFunction,
+            TE_null
+        };
 
-    const TE_Messenger TecmaEngineMessenger;
+    #endif
 
-    const VkInstanceCreateInfo TE_DefaultVkInstanceCreateInfo();
+    namespace CreateInfo {
+        struct TE_InstanceCreateInfo {
+            const char*                                 AppName;
+            TE_u32                                      AppVersion;
+            const VkApplicationInfo*                    AppInfo;
+            const VkDebugUtilsMessengerCreateInfoEXT*   AppDebugInfo;
+            std::vector<const char*>                    AppInstLays;
+            std::vector<const char*>                    AppInstExts;
+        };
+
+        struct TE_EngineApplicationCreateInfo {
+            TE_InstanceCreateInfo* EngAppInstCI;
+
+        };
+
+    };
 
 };
 

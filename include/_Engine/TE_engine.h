@@ -8,21 +8,25 @@ namespace TE {
         explicit TE_EngineApplication() noexcept;
         ~TE_EngineApplication() noexcept;
 
-        friend void CreateEngineApplication(
-            TE_EngineApplication& EngApp
+        friend void TE_CreateEngineApplication(
+            TE_EngineApplication& EngApp,
+            CreateInfo::TE_EngineApplicationCreateInfo& EngAppInfo
         );
 
-        friend void DestroyEngineApplication(
+        friend void TE_DestroyEngineApplication(
             TE_EngineApplication& EngApp
         );
 
         private:
+            volatile TE_b32 AppRunning{TE_true};
+
             TE_Instance AppInst;
 
     };
 
     void TE_CreateEngineApplication(
-        TE_EngineApplication& EngApp
+        TE_EngineApplication& EngApp,
+        CreateInfo::TE_EngineApplicationCreateInfo& EngAppInfo
     );
 
     void TE_DestroyEngineApplication(

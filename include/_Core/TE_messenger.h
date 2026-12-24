@@ -23,6 +23,12 @@ namespace TE {
             const VkObjectType& Obj 
         ) const noexcept;
 
+        void operator()(
+            VkDebugUtilsMessageSeverityFlagBitsEXT      MessageSeverity,
+            VkDebugUtilsMessageTypeFlagsEXT             MessageTypes,
+            const VkDebugUtilsMessengerCallbackDataEXT* CallbackData
+        ) const noexcept;
+
         private:
 
     };

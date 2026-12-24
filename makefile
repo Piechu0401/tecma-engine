@@ -1,5 +1,5 @@
 __COMP = g++
-__CXXFLAGS = -std=c++17 -D__TE_MAJOR=1 -D__TE_MINOR=0 -D__TE_PATCH=0 -D__TE_BUILD=3 -D__TE_NAME="\"Tecma Engine\""
+__CXXFLAGS = -std=c++17 -D__TE_DEBUG -D__TE_MAJOR=1 -D__TE_MINOR=0 -D__TE_PATCH=0 -D__TE_BUILD=3 -D__TE_NAME="\"Tecma Engine\""
 __FLAGS = -lvulkan
 
 __DST = build/TecmaEngine
@@ -32,13 +32,13 @@ endif
 all: clean $(__DST)
 
 $(__DST): $(__OBJ)
-	$(__COMP) -g -O0 -fsanitize=address -fno-omit-frame-pointer -O1 $(__OBJ) -Iinclude -o $@ $(__FLAGS)
+	$(__COMP) $(__OBJ) -Iinclude -o $@ $(__FLAGS)
 
 # -fsanitize=address -g
 # -g -O0 -fsanitize=address -fno-omit-frame-pointer -O1
 
 %.o: %.cpp
-	$(__COMP) -g -O0 -fsanitize=address -fno-omit-frame-pointer -O1 -c $< -Iinclude -o $@ $(__CXXFLAGS)
+	$(__COMP) -c $< -Iinclude -o $@ $(__CXXFLAGS)
 
 clean: 
 	@find . -path "./include/_*/*.o" -type f -delete
