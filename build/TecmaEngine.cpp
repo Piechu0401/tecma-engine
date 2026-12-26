@@ -8,10 +8,10 @@ int main(
         TE::TE_EngineName,
         TE::TE_EngineVersion,
         &TE::TecmaEngineVkApplicationInfo,
-        #ifdef __TE_DEBUG
+        #ifdef __TE_VK_DEBUG
             &TE::TecmaEngineVkDebugUtilsMessengerInfoEXT,
         #else
-            TE_null,
+            TE::TE_null,
         #endif
         {},
         {}

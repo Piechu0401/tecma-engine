@@ -24,12 +24,12 @@ namespace TE {
 
     };
 
-    void TE_CreateEngineApplication(
+    extern void TE_CreateEngineApplication(
         TE_EngineApplication& EngApp,
         CreateInfo::TE_EngineApplicationCreateInfo& EngAppInfo
     );
 
-    void TE_DestroyEngineApplication(
+    extern void TE_DestroyEngineApplication(
         TE_EngineApplication& EngApp
     );
         

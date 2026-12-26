@@ -23,12 +23,12 @@ namespace TE {
 
     };  
 
-    void TE_CreateInstance(
+    extern void TE_CreateInstance(
         TE_Instance& AppInst,
         CreateInfo::TE_InstanceCreateInfo& AppInstInfo
     );
 
-    void TE_DestroyInstance(
+    extern void TE_DestroyInstance(
         TE_Instance& AppInst
     );
 

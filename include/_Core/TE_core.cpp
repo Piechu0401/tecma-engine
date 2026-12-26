@@ -11,7 +11,7 @@ namespace TE {
         // TecmaEngineMessenger will handle this shit in the future...
         // std::cout << CallbackData->pMessage << '\n';
 
-        return TE_true;
+        return TE_false;
 
     };
 

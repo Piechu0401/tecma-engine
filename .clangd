@@ -5,4 +5,4 @@ CompileFlags:
     - -D__TE_PATCH=0
     - -D__TE_BUILD=0
     - '-D__TE_NAME="Tecma Engine"'
-    - '-D__TE_DEBUG'
+    - '-D__TE_VK_DEBUG'

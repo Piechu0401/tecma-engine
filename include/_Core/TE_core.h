@@ -34,38 +34,26 @@
     #define TE_VULKAN_INC
 
     #include <vulkan/vulkan_core.h>
+
+    #if defined( __WIN32 ) || defined( __WIN64 )
+        #include <vulkan/vulkan_win32.h>
+    #elif defined( __linux__ )
+        #include <X11/Xlib.h>
+        #include <vulkan/vulkan_xlib.h>
+    #endif
+
     #include <vulkan/vulkan.h>
+
 #endif
 
+#include "TE_constants.h"
+#include "TE_types.h"
 #include "TE_messenger.h"
-
-#define TE_str( Str ) #Str
-#define TE_xstr( XStr ) TE_str( XStr )
+#include "TE_math.h"
 
 namespace TE {
-    typedef unsigned char   TE_u8;
-    typedef unsigned short  TE_u16;
-    typedef unsigned int    TE_u32;
-    typedef unsigned long   TE_u64;
-    typedef unsigned char   TE_i8;
-    typedef unsigned short  TE_i16;
-    typedef unsigned int    TE_i32;
-    typedef unsigned long   TE_i64;
-    typedef unsigned int    TE_b32;
-
     static TE_Messenger TecmaEngineMessenger;
-    
-    constexpr const TE_u32 TE_VkUsingAPIVersion{VK_API_VERSION_1_4};
-    constexpr const std::nullptr_t TE_null{nullptr};
-    constexpr const int TE_true{1};
-    constexpr const int TE_false{0};
-    constexpr const char* TE_EngineName{ TE_xstr( __TE_NAME ) };
-    constexpr const TE_u32 TE_EngineVersion{
-        ( __TE_MAJOR << 24 ) |
-        ( __TE_MINOR << 16 ) |
-        ( __TE_PATCH << 8 ) |
-        __TE_BUILD
-    };
+
     constexpr const VkApplicationInfo TecmaEngineVkApplicationInfo{
         VK_STRUCTURE_TYPE_APPLICATION_INFO,
         TE_null,
@@ -75,7 +63,7 @@ namespace TE {
         TE_EngineVersion,
         TE_VkUsingAPIVersion
     };
-    #ifdef __TE_DEBUG
+    #ifdef __TE_VK_DEBUG
         VKAPI_PTR TE_b32 DebugUtilsMessengerFunction(
             VkDebugUtilsMessageSeverityFlagBitsEXT      MessageSeverity,
             VkDebugUtilsMessageTypeFlagsEXT             MessageTypes,
@@ -97,7 +85,6 @@ namespace TE {
             DebugUtilsMessengerFunction,
             TE_null
         };
-
     #endif
 
     namespace CreateInfo {
@@ -108,6 +95,15 @@ namespace TE {
             const VkDebugUtilsMessengerCreateInfoEXT*   AppDebugInfo;
             std::vector<const char*>                    AppInstLays;
             std::vector<const char*>                    AppInstExts;
+        };
+
+        struct TE_WindowCreateInfo {
+            TE_u16      Width;
+            TE_u16      Height;
+            TE_u8       BorderSize;
+            TE_b32      Border;
+            TE_b32      Buttons; // type of shit like close, maximize, minimalize.
+
         };
 
         struct TE_EngineApplicationCreateInfo {
