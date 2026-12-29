@@ -7,10 +7,10 @@ namespace TE{
     typedef unsigned short  TE_u16;
     typedef unsigned int    TE_u32;
     typedef unsigned long   TE_u64;
-    typedef unsigned char   TE_i8;
-    typedef unsigned short  TE_i16;
-    typedef unsigned int    TE_i32;
-    typedef unsigned long   TE_i64;
+    typedef signed char     TE_i8;
+    typedef signed short    TE_i16;
+    typedef signed int      TE_i32;
+    typedef signed long     TE_i64;
     typedef unsigned int    TE_b32;
     typedef float           TE_lowP; // floating point precision types
     typedef double          TE_medP;

@@ -196,6 +196,105 @@ namespace TE {
 
     };
 
+    template <typename PrecisionType>
+    inline const PrecisionType TE_Pow(
+        PrecisionType       N,
+        TE_i64              P
+    ) {
+        static_assert(
+            (
+                TE_SameType<PrecisionType, TE_lowP>::Same |
+                TE_SameType<PrecisionType, TE_medP>::Same |
+                TE_SameType<PrecisionType, TE_maxP>::Same
+            ),
+            "TE::TE_Pow -> Wrong PrecisionType!\n"
+        );
+
+        if( !P ) return 1.;
+
+        if( P < 0 ) {
+            N = 1. / N; 
+            P = -P;
+
+        }
+
+        while( P > 1 ) {
+            if( P & 1 ) {
+                P *= N;
+                --P;
+
+            }
+
+            N *= N;
+            P >>= 1;
+
+        }
+
+        return N * P;
+
+    }
+
+    inline const TE_maxP TE_Abs( 
+        const TE_maxP& N 
+    ) { return N >= 0 ? N : -N; }
+
+    template<typename PrecisionType>
+    inline const PrecisionType TE_Sqrt(
+        const PrecisionType& N 
+    ) {
+        static_assert(
+            (
+                TE_SameType<PrecisionType, TE_lowP>::Same |
+                TE_SameType<PrecisionType, TE_medP>::Same |
+                TE_SameType<PrecisionType, TE_maxP>::Same
+            ),
+            "TE::TE_Sqrt -> Wrong PrecisionType!\n"
+        );
+
+        PrecisionType X{ N > 1. ? ( N / 2. ) : 1. };
+
+        while( TE_Abs( X * X - N ) > 1e-12 ) X = ( X + N / X ) / 2;
+
+        return X;
+
+    }
+
+    template<typename PrecisionType>
+    inline const PrecisionType TE_Distance2(
+        const TE_Point2<PrecisionType> A,
+        const TE_Point2<PrecisionType> B
+    ) {
+        static_assert(
+            (
+                TE_SameType<PrecisionType, TE_lowP>::Same |
+                TE_SameType<PrecisionType, TE_medP>::Same |
+                TE_SameType<PrecisionType, TE_maxP>::Same
+            ),
+            "TE::TE_Distance2 -> Wrong PrecisionType!\n"
+        );
+
+        return TE_Sqrt( ( A.X - B.X ) * ( A.X - B.X ) + ( A.Y - B.Y ) * ( A.Y - B.Y ) );
+
+    }
+
+    template<typename PrecisionType>
+    inline const PrecisionType TE_Distance3(
+        const TE_Point3<PrecisionType> A,
+        const TE_Point3<PrecisionType> B
+    ) {
+        static_assert(
+            (
+                TE_SameType<PrecisionType, TE_lowP>::Same |
+                TE_SameType<PrecisionType, TE_medP>::Same |
+                TE_SameType<PrecisionType, TE_maxP>::Same
+            ),
+            "TE::TE_Distance3 -> Wrong PrecisionType!\n"
+        );
+
+        return TE_Sqrt( ( A.X - B.X ) * ( A.X - B.X ) + ( A.Y - B.Y ) * ( A.Y - B.Y ) + ( A.Z - B.Z ) * ( A.Z - B.Z ) );
+
+    }
+
 };
 
 #endif

@@ -9,11 +9,11 @@ __OBJ = $(__SRC:.cpp=.o)
 ifdef __linux__
 	__CXXFLAGS += -D__TE_OS_LINUX
 ifdef WAYLAND_DISPLAY
-	__CXXFLAGS += -D__TE_LINUX_WAYLAND
+	__CXXFLAGS += -D__TE_OS_LINUX_WAYLAND
 endif
 
 ifdef DISPLAY
-	__CXXFLAGS += -D__TE_LINUX_XLIB
+	__CXXFLAGS += -D__TE_OS_LINUX_XLIB
 	__FLAGS += -lX11
 endif
 

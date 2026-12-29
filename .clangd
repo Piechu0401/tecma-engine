@@ -6,3 +6,5 @@ CompileFlags:
     - -D__TE_BUILD=0
     - '-D__TE_NAME="Tecma Engine"'
     - '-D__TE_VK_DEBUG'
+    - '-D__TE_OS_LINUX'
+    - '-D__TE_OS_LINUX_XLIB'

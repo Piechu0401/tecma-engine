@@ -1,7 +1,10 @@
 #ifndef TE_ENGINE_H
 #define TE_ENGINE_H
 
+#include "../_Core/TE_core.h"
 #include "../_Vulkan/TE_instance.h"
+#include "../_Vulkan/TE_logical_device.h"
+#include "../_Vulkan/TE_window.h"
 
 namespace TE {
     struct TE_EngineApplication {
@@ -10,7 +13,7 @@ namespace TE {
 
         friend void TE_CreateEngineApplication(
             TE_EngineApplication& EngApp,
-            CreateInfo::TE_EngineApplicationCreateInfo& EngAppInfo
+            TE_EngineApplicationCreateInfo& EngAppInfo
         );
 
         friend void TE_DestroyEngineApplication(
@@ -20,13 +23,18 @@ namespace TE {
         private:
             volatile TE_b32 AppRunning{TE_true};
 
+            std::vector<const char*> VkInstLays;
+            std::vector<const char*> VkInstExts;
+
             TE_Instance AppInst;
+            TE_LogicalDevice AppLogDev;
+            TE_Window AppWindow;
 
     };
 
     extern void TE_CreateEngineApplication(
         TE_EngineApplication& EngApp,
-        CreateInfo::TE_EngineApplicationCreateInfo& EngAppInfo
+        TE_EngineApplicationCreateInfo& EngAppInfo
     );
 
     extern void TE_DestroyEngineApplication(

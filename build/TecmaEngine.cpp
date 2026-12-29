@@ -4,7 +4,7 @@ int main(
     const int __argc,
     const char* __argv[]
 ) {
-    TE::CreateInfo::TE_InstanceCreateInfo TecmaEngineAppInstCI{
+    TE::TE_InstanceCreateInfo TecmaEngineAppInstCI{
         TE::TE_EngineName,
         TE::TE_EngineVersion,
         &TE::TecmaEngineVkApplicationInfo,
@@ -17,8 +17,27 @@ int main(
         {}
     };
 
-    TE::CreateInfo::TE_EngineApplicationCreateInfo TecmaEngineAppCI{
-        &TecmaEngineAppInstCI
+    TE::TE_LogicalDeviceCreateInfo TecmaEngineAppLogDevCI{
+        TE::TE_null,
+        {},
+        {},
+    };
+
+    TE::TE_WindowCreateInfo TecmaEngineAppWndCI {
+        0,
+        0,
+        0,
+        0,
+        0,
+        TE::TE_EngineName,
+        TE::TE_null,
+        TE::TE_null,
+    };
+
+    TE::TE_EngineApplicationCreateInfo TecmaEngineAppCI{
+        &TecmaEngineAppInstCI,
+        &TecmaEngineAppLogDevCI,
+        &TecmaEngineAppWndCI
     };
 
     TE::TE_EngineApplication TecmaEngine;

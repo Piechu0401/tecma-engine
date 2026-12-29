@@ -1,34 +1,42 @@
 #include "TE_instance.h"
-#include <vulkan/vulkan_core.h>
 
 namespace TE {
     TE_Instance::TE_Instance() noexcept {};
 
     TE_Instance::~TE_Instance() noexcept {};
 
+    const VkInstance& TE_Instance::GetInstance() const noexcept { return AppInst; }
+
+    void TE_Instance::InstanceValidLayers(
+        const std::vector<const char*>& Layers
+    ) {}
+    
+    void TE_Instance::InstanceValidExtensions(
+        const std::vector<const char*>& Extensions
+    ) {}
+
     void TE_CreateInstance(
         TE_Instance& AppInst,
-        CreateInfo::TE_InstanceCreateInfo& AppInstInfo
+        TE_InstanceCreateInfo& AppInstInfo
     ) {
+        AppInst.InstanceValidLayers( AppInstInfo.AppInstLays );
+        AppInst.InstanceValidExtensions( AppInstInfo.AppInstExts );
+
         VkInstanceCreateInfo Info{
-            .sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,
-            .flags = 0
+            VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,
+            AppInstInfo.AppDebugInfo,
+            0,
+            AppInstInfo.AppInfo,
+            static_cast<TE_u32>( AppInstInfo.AppInstLays.size() ),
+            AppInstInfo.AppInstLays.data(),
+            static_cast<TE_u32>( AppInstInfo.AppInstExts.size() ),
+            AppInstInfo.AppInstExts.data(),
         };
 
-        Info.pNext = AppInstInfo.AppDebugInfo;
-        Info.pApplicationInfo = AppInstInfo.AppInfo;
-        Info.enabledExtensionCount = static_cast<TE_u32>(AppInstInfo.AppInstExts.size());
-        Info.enabledLayerCount = static_cast<TE_u32>(AppInstInfo.AppInstLays.size());;
-        Info.ppEnabledExtensionNames = AppInstInfo.AppInstExts.data();
-        Info.ppEnabledLayerNames = AppInstInfo.AppInstLays.data();
-
-        TecmaEngineMessenger(
-            vkCreateInstance(
-                &Info,
-                TE_null,
-                &AppInst.AppInst
-            ),
-            VK_OBJECT_TYPE_INSTANCE
+        vkCreateInstance(
+            &Info,
+            TE_null,
+            &AppInst.AppInst
         );
 
     }
